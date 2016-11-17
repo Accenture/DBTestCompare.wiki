@@ -2,10 +2,11 @@
 
 **Application to compare results of two SQL queries** 
 
-It reads tests definitions in XML format form specified directory and
-than runs them (as TestNG test). If two SQL returns different results -> test fails. Application supports TeamCity
-Service Messages (##teamcity messages) so if teamcityLogsEnabled is set to "true" (config file or command line parameter), you will see nice
-test tree in TeamCity logs.
+It reads tests definitions in XML format form [specified directory](https://github.com/ObjectivityBSS/DBTestCompare/tree/master/test-definitions) and than runs them (as TestNG test). 
+
+If two SQL returns different results -> test fails. 
+
+Application [supports TeamCity](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity) Service Messages ([##teamcity messages](https://confluence.jetbrains.com/display/TCD8/Build+Script+Interaction+with+TeamCity)) so if teamcityLogsEnabled is set to "true" (config file or command line parameter), you will see nice test tree in TeamCity logs.
 
 To execute tests run program (Java 8 must be installed first (JDK or JRE)):
 
@@ -19,10 +20,9 @@ or e.g.
 "C:\Program Files\Java\jdk1.8.0_92\bin\java" -jar DBTestCompare-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
-Program searches for tests definitions by default in folder "test-definitions".
-JDBC drivers must be present in "jdbc_drivers" folder.
-Licensed database drivers are NOT included, only open source like MySQL, MariaDB and PostgreSQL. Download licensed database drivers 
-from the producer of database e.g. Microsoft and put them in "jdbc_drivers" folder (on the same level as *.jar file).
+Program searches for tests definitions by default in folder ["test-definitions"](https://github.com/ObjectivityBSS/DBTestCompare/tree/master/test-definitions).
+JDBC drivers must be present in ["jdbc_drivers"](https://github.com/ObjectivityBSS/DBTestCompare/tree/master/jdbc_drivers) folder.
+Licensed database drivers are NOT included, only open source like MySQL, MariaDB and PostgreSQL. Download licensed database drivers from the producer of database e.g. Microsoft and put them in "jdbc_drivers" folder (on the same level as *.jar file). More details [here](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Deploying-licensed-jdbc-drivers-(not-open-source))
 
 You can override some of the application configuration properties, run app with:
 
