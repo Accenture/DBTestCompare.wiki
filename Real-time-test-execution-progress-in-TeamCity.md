@@ -4,8 +4,11 @@ You can enable TeamCity support by lunching application with option
 
 All logs and results of tests will be presented in TeamCity (due to parallel execution when particular test is ended)
 
+Teamcity failures:
 [[images/Teamcity_failures.png]]
 
+Teamcity buildlog:
 [[images/Teamcity_log.png]]
 
+Teamcity tests results:
 [[images/Teamcity_tests.png]]
