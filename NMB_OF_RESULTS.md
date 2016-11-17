@@ -1,4 +1,4 @@
-## Asserting number of rows returned by query to predefined value
+## We can assert number of rows returned by query to predefined value
 ```xml
 <cmpSqlResultsTest>
     <compare mode="NMB_OF_RESULTS">
