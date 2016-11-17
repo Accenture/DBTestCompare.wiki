@@ -1,4 +1,4 @@
-## OLAP - comparing mdx queries using Microsoft SQL Server jdbc drivers.
+## Comparing mdx queries using Microsoft SQL Server jdbc drivers.
 Datasource definition for connection to OLAP, please download additional dll [sqljdbc_auth.dll](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774) file 
 and  put in windows/system32 folder to use WIN-AUTH (integratedSecurity=true).
 ```xml
