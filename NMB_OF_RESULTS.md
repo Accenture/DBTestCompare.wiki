@@ -26,4 +26,5 @@ Supported assertions:
 - LE (less or equal),
 - GE (greater or equal),
 - GT (greater than)
-You can [combine multiple assertions](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/nmb_of_results/assert_equal.xml) at the same time. If you do not specify any assertion, the test will pass
+You can [combine multiple assertions](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/nmb_of_results/assert_equal.xml) at the same time. 
+If you do not specify any assertion, the test will pass
