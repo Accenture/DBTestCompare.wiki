@@ -18,7 +18,7 @@ In folder \deploy run command
 ant tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 
-File cmpSqlResults-config.xml with connection definitions should contain ${tokens} to be replaced by values 
+File [cmpSqlResults-config.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) with connection definitions should contain ${tokens} to be replaced by values 
 from config file e.g. [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/Config/DEV01)
 ```xml
 <datasource maxPollSize="6">
