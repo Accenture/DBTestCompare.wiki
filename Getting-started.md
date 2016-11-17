@@ -20,7 +20,7 @@ Set number of  threads for parallel test execution
 
 Set maxPollSize for each of the datasource definition, *BE CAREFULL* - If number of threads will be greater than maxPollSize, thread will wait for connection. Don't forget it is somehow related! 
 
-Set teamcityLogsEnabled to "true" to enable real time test execution progress in TeamCity Continuous Integration tool.
+Set teamcityLogsEnabled to "true" to enable real time test execution progress in [TeamCity Continuous Integration tool](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity).
 You can override that setting by command line parameter.
 ```xml
 <logger teamcityLogsEnabled="false" logLevel="TRACE" />
