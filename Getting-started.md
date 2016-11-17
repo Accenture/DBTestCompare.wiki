@@ -1,4 +1,4 @@
-### 1. Get compiled jar file from [releases page](https://github.com/ObjectivityBSS/Link)
+### 1. Get compiled jar file from [releases page](https://github.com/ObjectivityBSS/DBTestCompare/releases)
 
 Zip file includes:
 
