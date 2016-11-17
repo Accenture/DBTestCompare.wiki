@@ -1,4 +1,4 @@
-You can enable TeamCity support by lunching application with option 
+You can enable TeamCity support by launching application with option 
 
  -DteamcityLogsEnabled=true (by default TeamCity support is disabled)
 
