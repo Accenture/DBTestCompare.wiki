@@ -36,7 +36,7 @@ or in [separated files](https://github.com/ObjectivityBSS/DBTestCompare/tree/mas
     </compare>
 </cmpSqlResultsTest>
 ```
-or use mix of both:
+or use [mix of both](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/sql-from-file/mixed.xml):
 ```xml
 <cmpSqlResultsTest>
     <compare mode="MINUS" defaultDatasourceName="PostgreSQL" diffTableSize="100">
