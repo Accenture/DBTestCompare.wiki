@@ -9,3 +9,4 @@
  * [[FILE]]
  * [[OLAP]] 
 * [Building multilevel tests structure](Building-multilevel-tests-structure)
+* [TeamCity support](Real-time-test-execution-progress-in-TeamCity)
