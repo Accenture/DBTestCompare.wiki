@@ -11,3 +11,4 @@
 * [Building multilevel tests structure](Building-multilevel-tests-structure)
 * [TeamCity support](Real-time-test-execution-progress-in-TeamCity)
 * [Test definitions](Storing-queries-in-separated-files-or-inline-in-xml-test-definitions)
+* [Filtering tests for execution](Filtering-tests-for-execution-by-including-or-excluding)
