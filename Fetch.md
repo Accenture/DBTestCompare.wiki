@@ -1,4 +1,4 @@
-## Comparing two queries in tool memory (between any two databases)
+## We can compare two queries in tool memory (between any two databases)
 ```xml
 <cmpSqlResultsTest>
     <compare mode="FETCH" fetchSize="100" chunk="10" diffTableSize="5" fileOutputOn="false">
