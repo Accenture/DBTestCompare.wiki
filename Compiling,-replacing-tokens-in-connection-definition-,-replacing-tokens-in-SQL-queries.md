@@ -91,7 +91,7 @@ Implementation of replacing tokens in [Sql queries](https://github.com/Objectivi
 		value="${dateto}"/>
 </replace>
 ```
-Use parameters @datefrom@ and @dateto@ in SQL query:
+Use parameters @datefrom@ and @dateto@ in [SQL query](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/fetch_compare_test/inline_sql_SQL_SERVER_PostgreSQL.xml):
 ```xml
 <cmpSqlResultsTest>
     <compare mode="FETCH" fetchSize="100" chunk="10" diffTableSize="5" fileOutputOn="false">
