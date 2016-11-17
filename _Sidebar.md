@@ -1,7 +1,7 @@
 * [Home](Home)
 * [[Getting started]]
 * [Command line parameters](Command-line-parameters)
-* [Deploying-licensed-jdbc-drivers](Deploying-licensed-jdbc-drivers-(not-open-source))
+* [Deploying licensed jdbc drivers](Deploying-licensed-jdbc-drivers-(not-open-source))
 * [Comparators](Available-comparators)
  * [[Fetch]]
  * [[Minus]]
