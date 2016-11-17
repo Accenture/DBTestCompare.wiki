@@ -5,7 +5,9 @@ In folder \deploy run command
 ant compile,tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 compile - compile maven project in \targer folder
+
 tokens.copy.files - replacing tokens in connection definition and in SQL queries in \target folder
+
 testdbq.run - execute tests in \targer folder
 
 ### Example of ant script for replacing tokens in connection definition 
