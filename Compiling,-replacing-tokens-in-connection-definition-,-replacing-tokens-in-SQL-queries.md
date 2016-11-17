@@ -9,14 +9,14 @@ tokens.copy.files - replacing tokens in connection definition and in SQL queries
 testdbq.run - execute tests in \targer folder
 
 ### Example of ant script for replacing tokens in connection definition 
-Passing values of connection definition form config file by ANT 
+Passing values of connection definition from config file by ANT 
 
 In folder \deploy run command 
 ```
 ant tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 
-File cmpSqlResults-config.xml with connection definitions should contain ${tokens} to be replace by values 
+File cmpSqlResults-config.xml with connection definitions should contain ${tokens} to be replaced by values 
 from config file e.g. DEV01
 ```xml
 <datasource maxPollSize="6">
