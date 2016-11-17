@@ -13,16 +13,16 @@ Edit corresponding datasource definition, file includes examples of connection s
 
 Set proper DBSERVER, DBNAME, dbuser and dbpassword to connect to you databases under tests.
 
-Set number of  threads for paralle test execution
+Set number of  threads for parallel test execution
 ```xml
 <threads>5</threads>
 ```
 
-Set maxPollSize for each of the datasource definition, BE CARFULLFULL - If number of threads will be greater than maxPollSize, 
+Set maxPollSize for each of the datasource definition, BE CAREFULL - If number of threads will be greater than maxPollSize, 
 thread will wait for connection. Don't forget it is somehow related! 
 
 Set teamcityLogsEnabled to "true" to enable real time test execution progress in TeamCity Continuous Integration tool.
-You can ovveride that setting by command line parameter.
+You can override that setting by command line parameter.
 ```xml
 <logger teamcityLogsEnabled="false" logLevel="TRACE" />
 ```
@@ -38,8 +38,8 @@ Set testFailureExitCode to choose exit code in case of test failure, by defualt 
 <testFailureExitCode>2</testFailureExitCode>
 ```
 
-Set filter section to inculde or exclude some tests.
-You can ovveride that setting by command line parameter.
+Set filter section to include or exclude some tests.
+You can override that setting by command line parameter.
 ```xml
     <filter>
 ...
