@@ -1,4 +1,4 @@
-You can filter some of tests by including or excluding them by lunching application with options 
+You can filter some of tests by including or excluding them by launching application with options 
 
  -DfilterInclude=fetch_compare_test,minus_file_output.union_compare_failure_count_test,g.z.f  - comma separated 
 
