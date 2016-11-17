@@ -1,0 +1,1 @@
+Application creates standard TestNG test report, you can find it in sub folder "test-output" when tests are finished
