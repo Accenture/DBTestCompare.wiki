@@ -21,7 +21,7 @@ SELECT addressid, addressline1, addressline2, city, stateprovinceid, postalcode,
 - datasourceName - name of connection to database engine defined in cmpSqlResults-config.xml file
 Supported assertions:
 - EQ (equal),
-- NE (not equak),
+- NE (not equal),
 - LT (less than),
 - LE (less or equal),
 - GE (greater or equal),
