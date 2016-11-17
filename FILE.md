@@ -1,4 +1,4 @@
-## Comparing query to expected data in csv file
+## We can compare query to expected data in csv file
 ```xml
 <cmpSqlResultsTest>
     <compare mode="FILE" diffTableSize="5" chunk="1000" fileOutputOn="true">
