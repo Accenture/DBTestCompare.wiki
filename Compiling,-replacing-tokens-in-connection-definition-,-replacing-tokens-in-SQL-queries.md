@@ -1,4 +1,4 @@
-using ANT build.xml script:
+We attached example of ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml) script to demonstrate one of way how to compiling, replacing tokens in connection definition, replacing tokens in SQL queries:
 
 In folder \deploy run command 
 ```
@@ -17,7 +17,7 @@ ant tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 
 File cmpSqlResults-config.xml with connection definitions should contain ${tokens} to be replaced by values 
-from config file e.g. DEV01
+from config file e.g. [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/Config/DEV01)
 ```xml
 <datasource maxPollSize="6">
     <name>MySQL</name>
@@ -28,7 +28,7 @@ from config file e.g. DEV01
 </datasource>
 ```
 
-Implementation of config file DEV01:
+Implementation of config file [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/Config/DEV01):
 ```
 TERADATADBSERVER=TERADATADBSERVERVALUE
 TERADATADBNAME=TERADATADBNAMEVALUE
@@ -47,7 +47,7 @@ USERNAME=USERNAMEVALUE
 PASSWORD=PASSWORDVALUE
 ```
 
-Implementation in ANT build.xml scripts:
+Implementation of replacing tokens in ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml)  scripts:
 ```xml
 	<macrodef name="copyfiles">
 		<attribute name="todir" />
@@ -78,7 +78,7 @@ In folder \deploy run command
 ant tokens.copy.files,testdbq.run -Dconfig=DEV03 -Ddatefrom="2003-02-21 00:00:00.000" -Ddateto="2004-02-21 00:00:00.000"
 ```
 
-Implementation in ANT build.xml scripts:
+Implementation of replacing tokens in [Sql queries](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/fetch_compare_test/inline_sql_SQL_SERVER_PostgreSQL.xml) by values passed to ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml) scripts:
 ```xml
 <replace dir="${dist}\test-definitions\" includes="**\*.sql,**\*.xml" excludes="cmpSqlResults-config.xml" summary="true" failOnNoReplacements="true" >
 	<replacefilter 
