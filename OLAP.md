@@ -1,10 +1,9 @@
 ## We can compare mdx queries using Microsoft SQL Server jdbc drivers.
 [Linked Server](http://sqlblog.com/blogs/stacia_misner/archive/2010/11/30/31193.aspx) for Analysis Services mus be set first on tested server. 
 
-Please download additional dll [sqljdbc_auth.dll](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774) file.
+Please download additional dll [sqljdbc_auth.dll](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774) file and  put in windows/system32 folder to use WIN-AUTH (integratedSecurity=true).
 
-Datasource definition for connection to OLAP,  
-and  put in windows/system32 folder to use WIN-AUTH (integratedSecurity=true).
+Datasource definition for connection to OLAP:
 ```xml
 <datasource maxPollSize="6">
     <name>SQL_SERVER_WIN_AUTH</name>
