@@ -1,7 +1,7 @@
 ## We can compare two queries by db engine (on one server) using MINUS/EXCEPT Sql operator
 ```xml
 <cmpSqlResultsTest>
-    <compare mode="MINUS" defaultDatasourceName="SQL_SERVER" diffTableSize="5">
+    <compare mode="MINUS" defaultDatasourceName="SQL_SERVER" diffTableSize="5" fileOutputOn="false">
         <sql>
          <![CDATA[
 SELECT [AddressID]
