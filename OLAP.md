@@ -1,7 +1,7 @@
 ## We can compare mdx queries using Microsoft SQL Server jdbc drivers.
 [Linked Server](http://sqlblog.com/blogs/stacia_misner/archive/2010/11/30/31193.aspx) for Analysis Services must be set first on tested server. 
 
-Please download additional dll [sqljdbc_auth.dll](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774) file and  put in windows/system32 folder to use WIN-AUTH (integratedSecurity=true).
+Please download additional dll [sqljdbc_auth.dll](https://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=11774) file and  put in windows/system32 folder to use WIN-AUTH (integratedSecurity=true) or in folder at the same level where _DBTestCompare-1.0-SNAPSHOT-jar-with-dependencies.jar_ is stored.
 
 Datasource definition for connection to OLAP:
 ```xml
@@ -13,6 +13,13 @@ Datasource definition for connection to OLAP:
     <url>jdbc:sqlserver://${SQL_SERVER};databaseName=master;integratedSecurity=true</url>
 </datasource>
 ```
+
+It can be any existing database on server e.g. _databaseName=master_, name of OLAP set in linked server is set in _OPENQUERY_ e.g. _CUBE_.
+``` 
+SELECT *
+            FROM OPENQUERY(CUBE,...
+``` 
+
 You can use [fetch comparator to compare mdx queries](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cube/test.xml), you can also compare mdx query with SQL using proper datasources.
 ```xml
 <cmpSqlResultsTest>
