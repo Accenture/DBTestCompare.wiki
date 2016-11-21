@@ -1,5 +1,7 @@
 We attached example of ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml) script to demonstrate one of way how to compiling, replacing tokens in connection definition, replacing tokens in SQL queries:
 
+[Ant](https://www.mkyong.com/ant/how-to-install-apache-ant-on-windows/) and [Maven](https://maven.apache.org/install.html) must be installed first.
+
 In folder \deploy run command 
 ```
 ant compile,tokens.copy.files,testdbq.run -Dconfig=DEV01
