@@ -1,10 +1,12 @@
 You can filter some of tests by including or excluding them by launching application with options 
 
- -DfilterInclude=fetch_compare_test,minus_file_output.union_compare_failure_count_test,g.z.f  - comma separated 
+ -DfilterInclude=fetch_compare_test,minus_file_output.union_compare_failure_count_test,g.z.f 
 
-directories or test files which you want to include
+comma separated directories or test files which you want to include
 
- -DfilterExclude=a.b.test   - comma separated directories or test files which you want to exclude
+ -DfilterExclude=a.b.test   
+
+comma separated directories or test files which you want to exclude
 
  You can also filter some test in connection definition cmpSqlResults-config.xml in filter section
 ```xml
