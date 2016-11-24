@@ -1,4 +1,4 @@
-## DBTestCompare
+<img src="https://github.com/ObjectivityBSS/DBTestCompare/blob/master/images/DBTestCompare.png" alt="DBTestCompare" width="200">
 
 **Application to compare results of two SQL queries** 
 
