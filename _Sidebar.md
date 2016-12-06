@@ -13,4 +13,4 @@
 * [Test definitions](Storing-queries-in-separated-files-or-inline-in-xml-test-definitions)
 * [Filtering tests for execution](Filtering-tests-for-execution-by-including-or-excluding)
 * [Test report](Test-results---TestNG-html-report-in-"test-output"-folder)
-* [Compiling, replacing tokens in connection definition, replacing tokens in SQL queries](Compiling,-replacing-tokens-in-connection-definition-,-replacing-tokens-in-SQL-queries)
+* [Compiling, replacing tokens in connection definition, replacing tokens in SQL queries](Compiling,-replacing-tokens-in-connection-definition)
