@@ -14,7 +14,10 @@ Datasource definition for connection to OLAP:
 </datasource>
 ```
 
-It can be any existing database on server e.g. _databaseName=master_, name of OLAP set in linked server is set in _OPENQUERY_ e.g. _CUBE_.  Please remember that SQL server row size limit is 8060 bytes (eg. an 8K page) while using OPENQUERY.
+It can be any existing database on server e.g. _databaseName=master_, name of OLAP set in linked server is set in _OPENQUERY_ e.g. _CUBE_.  
+
+Please remember that SQL server row size limit is **8060 bytes **(eg. an 8K page) while using OPENQUERY.
+
 ``` 
 SELECT *
             FROM OPENQUERY(CUBE,...
