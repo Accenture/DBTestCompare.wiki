@@ -1,4 +1,9 @@
 ## We can compare two queries by db engine (on one server) using MINUS/EXCEPT Sql operator
+
+Following query is executed in db engine:
+(Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)
+
+
 ```xml
 <cmpSqlResultsTest>
     <compare mode="MINUS" defaultDatasourceName="SQL_SERVER" diffTableSize="5" fileOutputOn="false">
