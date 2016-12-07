@@ -6,7 +6,8 @@ Zip file includes:
 
 - "test_definition" folder with test examples in XML files and datasources definitions "cmpSqlResults-config.xml"
 
-- "jdbc_drivers" folder with jdbc drivers (only opensource are included; MySQL, MariaDB, PostgreSQL)
+- "jdbc_drivers" folder with jdbc drivers (only opensource are included; MySQL, MariaDB, PostgreSQL), to deploy licensed
+drivers follow the [instructions](Deploying-licensed-jdbc-drivers-(not-open-source)) 
 
 ### 2. Edit ["cmpSqlResults-config.xml"](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file from "test_definition" folder to target your database server.
 Edit corresponding datasource definition, file includes examples of connection string to Teradata, SQL Server, PostgreSQL, MariaDB and MySQL.  
@@ -142,3 +143,5 @@ If you set JAVA_HOME variable:
 ```
 java -jar DBTestCompare-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
+
+### 5. Check the test results in command line or go to "test-output" folder to check html [test report](Test-results---TestNG-html-report-in-"test-output"-folder)
