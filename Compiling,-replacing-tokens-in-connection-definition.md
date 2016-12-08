@@ -1,4 +1,4 @@
-We attached example of ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml) script to demonstrate one of way how to compiling, replacing tokens in connection definition:
+We attached example of ANT [build.xml](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/deploy/build.xml) script to demonstrate one of way how to compiling, replacing tokens in connection definition:
 
 [Ant](https://www.mkyong.com/ant/how-to-install-apache-ant-on-windows/) and [Maven](https://maven.apache.org/install.html) must be installed first.
 
@@ -18,8 +18,8 @@ In folder \deploy run command
 ant tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 
-File [cmpSqlResults-config.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) with connection definitions should contain ${tokens} to be replaced by values 
-from config file e.g. [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/Config/DEV01)
+File [cmpSqlResults-config.xml](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) with connection definitions should contain ${tokens} to be replaced by values 
+from config file e.g. [DEV01](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/deploy/Config/DEV01)
 ```xml
 <datasource maxPollSize="6">
     <name>MySQL</name>
@@ -30,7 +30,7 @@ from config file e.g. [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/bl
 </datasource>
 ```
 
-Implementation of config file [DEV01](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/Config/DEV01):
+Implementation of config file [DEV01](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/deploy/Config/DEV01):
 ```
 TERADATADBSERVER=TERADATADBSERVERVALUE
 TERADATADBNAME=TERADATADBNAMEVALUE
@@ -49,7 +49,7 @@ USERNAME=USERNAMEVALUE
 PASSWORD=PASSWORDVALUE
 ```
 
-Implementation of replacing tokens in ANT [build.xml](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/deploy/build.xml)  scripts:
+Implementation of replacing tokens in ANT [build.xml](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/deploy/build.xml)  scripts:
 ```xml
 	<macrodef name="copyfiles">
 		<attribute name="todir" />

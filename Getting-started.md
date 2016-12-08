@@ -1,4 +1,4 @@
-### 1. Get compiled jar file from [releases page](https://github.com/ObjectivityBSS/DBTestCompare/releases)
+### 1. Get compiled jar file from [releases page](https://github.com/ObjectivityLtd/DBTestCompare/releases)
 
 Zip file includes:
 
@@ -9,7 +9,7 @@ Zip file includes:
 - "jdbc_drivers" folder with jdbc drivers (only opensource are included; MySQL, MariaDB, PostgreSQL), to deploy licensed
 drivers follow the [instructions](Deploying-licensed-jdbc-drivers-(not-open-source)) 
 
-### 2. Edit ["cmpSqlResults-config.xml"](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file from "test_definition" folder to target your database server.
+### 2. Edit ["cmpSqlResults-config.xml"](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file from "test_definition" folder to target your database server.
 Edit corresponding datasource definition, file includes examples of connection string to Teradata, SQL Server, PostgreSQL, MariaDB and MySQL.  
 
 Set proper DBSERVER, DBNAME, dbuser and dbpassword to connect to you databases under tests.
@@ -21,7 +21,7 @@ Set number of  threads for parallel test execution
 
 Set maxPollSize for each of the datasource definition, *BE CAREFULL* - If number of threads will be greater than maxPollSize, thread will wait for connection. Don't forget it is somehow related! 
 
-Set teamcityLogsEnabled to "true" to enable real time test execution progress in [TeamCity Continuous Integration tool](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity).
+Set teamcityLogsEnabled to "true" to enable real time test execution progress in [TeamCity Continuous Integration tool](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity).
 You can override that setting by command line parameter.
 ```xml
 <logger teamcityLogsEnabled="false" logLevel="TRACE" />
@@ -38,15 +38,15 @@ Set testFailureExitCode to choose exit code in case of test failure, by defualt 
 <testFailureExitCode>2</testFailureExitCode>
 ```
 
-Set [filter section](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Filtering-tests-for-execution-by-including-or-excluding) to include or exclude some tests.
-You can override that setting by [command line parameter](https://github.com/ObjectivityBSS/DBTestCompare/wiki/Command-line-parameters).
+Set [filter section](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Filtering-tests-for-execution-by-including-or-excluding) to include or exclude some tests.
+You can override that setting by [command line parameter](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Command-line-parameters).
 ```xml
     <filter>
 ...
     </filter>
 ```
 
-Full content of ["cmpSqlResults-config.xml"](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file
+Full content of ["cmpSqlResults-config.xml"](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file
 ```xml
 <cmpSqlResultsConfig>
     <logger teamcityLogsEnabled="false" logLevel="TRACE" />

@@ -23,7 +23,7 @@ SELECT *
             FROM OPENQUERY(CUBE,...
 ``` 
 
-You can use [fetch comparator to compare mdx queries](https://github.com/ObjectivityBSS/DBTestCompare/blob/master/test-definitions/cube/test.xml), you can also compare mdx query with SQL using proper datasources.
+You can use [fetch comparator to compare mdx queries](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/cube/test.xml), you can also compare mdx query with SQL using proper datasources.
 ```xml
 <cmpSqlResultsTest>
     <compare mode="FETCH" fileOutputOn="true">
