@@ -6,4 +6,4 @@
 
 ### Teradata
 1. Download the Teradata JDBC driver from [download](https://downloads.teradata.com/download/connectivity/jdbc-driver) site 
-2. Paste terajdbc4.jar and tdgssconfig.jar "jdbc_drivers" folder.
+2. Paste terajdbc4.jar and tdgssconfig.jar in "jdbc_drivers" folder.
