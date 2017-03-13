@@ -2,8 +2,9 @@
 
 Following query is executed in db engine:
 
-(Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)
+_(Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)_
 
+do not put semicolon at the end of query.
 
 ```xml
 <cmpSqlResultsTest>
