@@ -1,4 +1,9 @@
 ## We can assert number of rows returned by query to predefined value
+
+Following query is executed in db engine:
+
+Select COUNT(*) FROM (Query) countTable;
+
 ```xml
 <cmpSqlResultsTest>
     <compare mode="NMB_OF_RESULTS">
