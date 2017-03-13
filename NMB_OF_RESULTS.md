@@ -3,6 +3,7 @@
 Following query is executed in db engine:
 
 Select COUNT(*) FROM (Query) countTable;
+do not put semicolon at the end of query.
 
 ```xml
 <cmpSqlResultsTest>
