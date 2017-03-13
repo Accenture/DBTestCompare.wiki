@@ -2,7 +2,8 @@
 
 Following query is executed in db engine:
 
-Select COUNT(*) FROM (Query) countTable;
+_Select COUNT(*) FROM (Query) countTable;_
+
 do not put semicolon at the end of query.
 
 ```xml
