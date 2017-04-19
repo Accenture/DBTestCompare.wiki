@@ -84,12 +84,12 @@ Additional columns helps to indicate from which query differences were returned
 ```
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] Differences in SQL queries found -  expected [0] but found [2]
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] The table of differences (2 rows):
- _________________________________________________________________________________________________________________ 
-|AddressID|AddressLine1        |AddressLine2|City     |StateProvinceID|PostalCode|ModifiedDate           |        |
-|_________|____________________|____________|_________|_______________|__________|_______________________|________|
-|'2'      |'9833 Mt. Dias Blv.'|'<NULL>'    |'Bothell'|'79'           |'98011'   |'2003-01-01 00:00:00.0'|'query1'|
-|'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'79'           |'98011'   |'2002-01-04 00:00:00.0'|'query2'|
-|_________|____________________|____________|_________|_______________|__________|_______________________|________
+ ______________________________________________________________________________________
+|AddressID|AddressLine1        |AddressLine2|City     |ModifiedDate           |        |
+|_________|____________________|____________|_________|_______________________|________|
+|'2'      |'9833 Mt. Dias Blv.'|'<NULL>'    |'Bothell'|'2003-01-01 00:00:00.0'|'query1'|
+|'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'2002-01-04 00:00:00.0'|'query2'|
+|_________|____________________|____________|_________|_______________________|________|
 ```
 
 In case of MINUS comparator only 1 file will be generated:
