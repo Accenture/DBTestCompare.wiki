@@ -43,6 +43,55 @@ from the second (so the table will have two times more rows than defined here). 
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
 (if chunk > 0 - see above).
+- minusQueryIndicatorOn - Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" 'query1' and 'query2' columns are added 
+```sql
+(         
+SELECT [AddressID]
+      ,...
+      ,[ModifiedDate]
+      ,'query1' 
+ FROM [AdventureWorks2008R2].[Person].[Address]
+  where AddressID <> 1
+        
+         EXCEPT 
+        
+SELECT [AddressID]
+      ,...
+      ,[ModifiedDate]
+      ,'query1' 
+ FROM [AdventureWorks2008R2].[Person].[Address]
+    where AddressID <> 2
+        
+        ) UNION (
+        
+SELECT [AddressID]
+      ,...
+      ,[ModifiedDate]
+      ,'query2' 
+ FROM [AdventureWorks2008R2].[Person].[Address]
+    where AddressID <> 2
+        
+         EXCEPT 
+         
+SELECT [AddressID]
+      ,...
+      ,'query2' 
+ FROM [AdventureWorks2008R2].[Person].[Address]
+  where AddressID <> 1      
+        )
+```
+Additional columns helps to indicate from which query differences were returned 
+```
+[minus_many_xml_files.PersonAddress_SQL_SERVER_first] Differences in SQL queries found -  expected [0] but found [2]
+[minus_many_xml_files.PersonAddress_SQL_SERVER_first] The table of differences (2 rows):
+ _________________________________________________________________________________________________________________ 
+|AddressID|AddressLine1        |AddressLine2|City     |StateProvinceID|PostalCode|ModifiedDate           |        |
+|_________|____________________|____________|_________|_______________|__________|_______________________|________|
+|'2'      |'9833 Mt. Dias Blv.'|'<NULL>'    |'Bothell'|'79'           |'98011'   |'2003-01-01 00:00:00.0'|'query1'|
+|'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'79'           |'98011'   |'2002-01-04 00:00:00.0'|'query2'|
+|_________|____________________|____________|_________|_______________|__________|_______________________|________
+```
+
 In case of MINUS comparator only 1 file will be generated:
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
