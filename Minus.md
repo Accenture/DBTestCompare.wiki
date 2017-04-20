@@ -43,7 +43,7 @@ from the second (so the table will have two times more rows than defined here). 
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
 (if chunk > 0 - see above).
-- minusQueryIndicatorOn - Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" 'query1' and 'query2' columns are added 
+- minusQueryIndicatorOn - Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" 'query1' and 'query2' columns are added, first occurrence (find by regex expression "\\W(?i:F)(?i:R)(?i:O)(?i:M)\\W") of From clause in queries is replaced by  "'query2' FROM " or 'query2' FROM "
 ```sql
 (         
 SELECT [AddressID]
