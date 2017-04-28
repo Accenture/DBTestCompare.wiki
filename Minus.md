@@ -42,7 +42,9 @@ SELECT [AddressID]
 from the second (so the table will have two times more rows than defined here). Default is 5.
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
-(if chunk > 0 - see above).
+(if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
+test_name_minus.csv  - CSV with results returned by MINUS sql query
+Default is false.
 - minusQueryIndicatorOn - Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" 'query1' and 'query2' columns are added, first occurrence (find by regex expression "\\W(?i:F)(?i:R)(?i:O)(?i:M)\\W") of From clause in queries is replaced by  "'query2' FROM " or 'query2' FROM "
 ```sql
 (         
@@ -91,7 +93,3 @@ Additional columns helps to indicate from which query differences were returned
 |'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'2002-01-04 00:00:00.0'|'query2'|
 |_________|____________________|____________|_________|_______________________|________|
 ```
-
-In case of MINUS comparator only 1 file will be generated:
-test_name_minus.csv  - CSV with results returned by MINUS sql query
-Default is false.
