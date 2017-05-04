@@ -8,8 +8,8 @@ do not put semicolon at the end of query.
 
 ```xml
 <cmpSqlResultsTest>
-    <compare mode="MINUS" defaultDatasourceName="SQL_SERVER" diffTableSize="5" fileOutputOn="false">
-        <sql>
+    <compare mode="MINUS" defaultDatasourceName="SQL_SERVER" diffTableSize="5" minusQueryIndicatorOn="true" fileOutputOn="false">
+        <sql minusQueryIndicatorOccurence="1" minusQueryIndicatorText="ImportLayer">
          <![CDATA[
 SELECT [AddressID]
       ,[AddressLine1]
@@ -19,9 +19,10 @@ SELECT [AddressID]
       ,[PostalCode]
       ,[ModifiedDate]
   FROM [AdventureWorks2008R2].[Person].[Address]
+  where AddressID <> 1
         ]]>
         </sql>
-        <sql>
+        <sql minusQueryIndicatorOccurence="1" minusQueryIndicatorText="ModelLayer" >
         <![CDATA[
 SELECT [AddressID]
       ,[AddressLine1]
@@ -31,6 +32,7 @@ SELECT [AddressID]
       ,[PostalCode]
       ,[ModifiedDate]
   FROM [AdventureWorks2008R2].[Person].[Address]
+    where AddressID <> 2
         ]]>
         </sql>
     </compare>
@@ -45,51 +47,70 @@ configuration file but with different prefix and extension). File may be incompl
 (if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
-- minusQueryIndicatorOn - Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" 'query1' and 'query2' columns are added, first occurrence (find by regex expression "\\W(?i:F)(?i:R)(?i:O)(?i:M)\\W") of From clause in queries is replaced by  "'query2' FROM " or 'query2' FROM "
+- minusQueryIndicatorOn - by default is set to 'false', Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" text columns are added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:F)(?i:R)(?i:O)(?i:M)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
+- minusQueryIndicatorOccurence -by default is set to 1, number of occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'
+- minusQueryIndicatorText - by default it is set accordingly to "'query1' FROM " or 'query2' FROM " when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
 ```sql
 (         
 SELECT [AddressID]
-      ,...
+      ,[AddressLine1]
+      ,[AddressLine2]
+      ,[City]
+      ,[StateProvinceID]
+      ,[PostalCode]
       ,[ModifiedDate]
-      ,'query1' 
- FROM [AdventureWorks2008R2].[Person].[Address]
+  ,'ImportLayer' 
+ From  [AdventureWorks2008R2].[Person].[Address]
   where AddressID <> 1
         
          EXCEPT 
         
 SELECT [AddressID]
-      ,...
+      ,[AddressLine1]
+      ,[AddressLine2]
+      ,[City]
+      ,[StateProvinceID]
+      ,[PostalCode]
       ,[ModifiedDate]
-      ,'query1' 
- FROM [AdventureWorks2008R2].[Person].[Address]
+  ,'ImportLayer' 
+ From  [AdventureWorks2008R2].[Person].[Address]
     where AddressID <> 2
         
         ) UNION (
         
 SELECT [AddressID]
-      ,...
+      ,[AddressLine1]
+      ,[AddressLine2]
+      ,[City]
+      ,[StateProvinceID]
+      ,[PostalCode]
       ,[ModifiedDate]
-      ,'query2' 
- FROM [AdventureWorks2008R2].[Person].[Address]
+  ,'ModelLayer' 
+ From  [AdventureWorks2008R2].[Person].[Address]
     where AddressID <> 2
         
          EXCEPT 
          
 SELECT [AddressID]
-      ,...
-      ,'query2' 
- FROM [AdventureWorks2008R2].[Person].[Address]
-  where AddressID <> 1      
+      ,[AddressLine1]
+      ,[AddressLine2]
+      ,[City]
+      ,[StateProvinceID]
+      ,[PostalCode]
+      ,[ModifiedDate]
+  ,'ModelLayer' 
+ From  [AdventureWorks2008R2].[Person].[Address]
+  where AddressID <> 1
         )
 ```
 Additional columns helps to indicate from which query differences were returned 
 ```
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] Differences in SQL queries found -  expected [0] but found [2]
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] The table of differences (2 rows):
- ______________________________________________________________________________________
-|AddressID|AddressLine1        |AddressLine2|City     |ModifiedDate           |        |
-|_________|____________________|____________|_________|_______________________|________|
-|'2'      |'9833 Mt. Dias Blv.'|'<NULL>'    |'Bothell'|'2003-01-01 00:00:00.0'|'query1'|
-|'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'2002-01-04 00:00:00.0'|'query2'|
-|_________|____________________|____________|_________|_______________________|________|
+ ______________________________________________________________________________________________________________________ 
+|AddressID|AddressLine1        |AddressLine2|City     |StateProvinceID|PostalCode|ModifiedDate           |             |
+|_________|____________________|____________|_________|_______________|__________|_______________________|_____________|
+|'2'      |'9833 Mt. Dias Blv.'|'<NULL>'    |'Bothell'|'79'           |'98011'   |'2003-01-01 00:00:00.0'|'ImportLayer'|
+|'1'      |'1970 Napa Ct.'     |'<NULL>'    |'Bothell'|'79'           |'98011'   |'2002-01-04 00:00:00.0'|'ModelLayer' |
+|_________|____________________|____________|_________|_______________|__________|_______________________|_____________|
 ```
