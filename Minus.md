@@ -42,6 +42,8 @@ SELECT [AddressID]
 - defaultDatasourceName - name of connection to database engine defined in cmpSqlResults-config.xml file
 - diffTableSize - number of differences which will be displayed in logs. Even records from first DB/SQL and odd
 from the second (so the table will have two times more rows than defined here). Default is 5.
+
+When diffTableSize="0" is set - count query is executed:  "Select count(*) from ((Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)) countTable" and minusQueryIndicatorOn="true" is ignored 
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
 (if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
