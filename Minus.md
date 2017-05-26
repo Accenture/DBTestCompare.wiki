@@ -53,9 +53,9 @@ configuration file but with different prefix and extension). File may be incompl
 (if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
-- minusQueryIndicatorOn - by default is set to 'false', Minus Query Indicator for easiest analysis results of Minus\Except query, if set to "true" text columns are added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:F)(?i:R)(?i:O)(?i:M)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
+- minusQueryIndicatorOn - by default is set to 'false', Minus Query Indicator for easiest analysis results of Minus\Except query, if set to 'true' text columns are added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:F)(?i:R)(?i:O)(?i:M)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
 - minusQueryIndicatorOccurence -by default is set to 1, number of occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'
-- minusQueryIndicatorText - by default it is set accordingly to "'query1' FROM " or 'query2' FROM " when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
+- minusQueryIndicatorText - by default it is set accordingly to 'query1' or 'query2' when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
 ```sql
 (         
 SELECT [AddressID]
