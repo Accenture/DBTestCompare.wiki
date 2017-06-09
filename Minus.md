@@ -2,9 +2,9 @@
 
 Following query is executed in db engine:
 
-_(Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)_
+_(Q1 EXCEPT Q2) Union ALL (Q2 EXCEPT Q1)_
 
-do not put semicolon at the end of query.
+Do not put semicolon at the end of the query.
 
 ```xml
 <cmpSqlResultsTest>
@@ -54,7 +54,7 @@ configuration file but with different prefix and extension). File may be incompl
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
 - minusQueryIndicatorOn - by default is set to 'false', Minus Query Indicator for easiest analysis results of Minus\Except query, if set to 'true' text columns are added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:F)(?i:R)(?i:O)(?i:M)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
-- minusQueryIndicatorOccurence -by default is set to 1, number of occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'
+- minusQueryIndicatorOccurence - by default it is set to 1, Nth occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'; value of "*" replaces all 'From' occurrences in both the compared SQL queries
 - minusQueryIndicatorText - by default it is set accordingly to 'query1' or 'query2' when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
 ```sql
 (         
