@@ -40,8 +40,8 @@ SELECT [AddressID]
 ```
 
 - defaultDatasourceName - name of connection to database engine defined in cmpSqlResults-config.xml file
-- diffTableSize - number of differences which will be displayed in logs. Even records from first DB/SQL and odd
-from the second (so the table will have two times more rows than defined here). Default is 5.
+- diffTableSize - number of differences which will be displayed in logs. Even records from THE first DB/SQL and odd
+from the second (so the results table will have two times more rows than defined here). Default is 5.
 
 When diffTableSize="0" is set - count query is executed:  
 ```sql
@@ -53,7 +53,7 @@ configuration file but with different prefix and extension). File may be incompl
 (if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
-- minusQueryIndicatorOn - by default is set to 'false', Minus Query Indicator for easiest analysis results of Minus\Except query, if set to 'true' text columns are added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:F)(?i:R)(?i:O)(?i:M)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
+- minusQueryIndicatorOn - by default it is set to 'false'; Minus Query Indicator for easier results analysis of Minus\Except query; if set to 'true' a text column is added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:From)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
 - minusQueryIndicatorOccurence - by default it is set to 1, Nth occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'; "*" (instead of an integer) replaces all 'From' occurrences in both the compared SQL queries
 - minusQueryIndicatorText - by default it is set accordingly to 'query1' or 'query2' when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
 ```sql
@@ -69,7 +69,7 @@ SELECT [AddressID]
  From  [AdventureWorks2008R2].[Person].[Address]
   where AddressID <> 1
         
-         EXCEPT 
+         EXCEPT
         
 SELECT [AddressID]
       ,[AddressLine1]
@@ -82,7 +82,7 @@ SELECT [AddressID]
  From  [AdventureWorks2008R2].[Person].[Address]
     where AddressID <> 2
         
-        ) UNION (
+        ) UNION ALL (
         
 SELECT [AddressID]
       ,[AddressLine1]
@@ -95,7 +95,7 @@ SELECT [AddressID]
  From  [AdventureWorks2008R2].[Person].[Address]
     where AddressID <> 2
         
-         EXCEPT 
+         EXCEPT
          
 SELECT [AddressID]
       ,[AddressLine1]
@@ -109,7 +109,7 @@ SELECT [AddressID]
   where AddressID <> 1
         )
 ```
-Additional columns helps to indicate from which query differences were returned 
+The last column indicates queries in which differences were found
 ```
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] Differences in SQL queries found -  expected [0] but found [2]
 [minus_many_xml_files.PersonAddress_SQL_SERVER_first] The table of differences (2 rows):
