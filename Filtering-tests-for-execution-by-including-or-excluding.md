@@ -8,6 +8,8 @@ comma separated directories or test files which you want to include
 
 comma separated directories or test files which you want to exclude
 
+Use '.' to set filter for subfolders, e.g. "folder.subfolder"
+
  You can also filter some test in connection definition cmpSqlResults-config.xml in filter section
 ```xml
 <filter>
