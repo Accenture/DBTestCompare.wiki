@@ -2,9 +2,9 @@ We attached example of ANT [build.xml](https://github.com/ObjectivityLtd/DBTestC
 
 [Ant](https://www.mkyong.com/ant/how-to-install-apache-ant-on-windows/) and [Maven](https://maven.apache.org/install.html) must be installed first.
 
-In folder \deploy run command 
+In main folder run command 
 ```
-ant compile,tokens.copy.files,testdbq.run -Dconfig=DEV01
+ant -buildfile ./deploy/build.xml compile,tokens.copy.files,testdbq.run -Dconfig=DEV01
 ```
 compile - compile maven project in \targer folder
 
