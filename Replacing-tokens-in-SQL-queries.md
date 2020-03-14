@@ -6,9 +6,9 @@ We attached example of ANT [build.xml](https://github.com/ObjectivityLtd/DBTestC
 
 Passing values of parameters datefrom and dateto by ANT: 
 
-In folder \deploy run command 
+In main folder run command 
 ```
-ant tokens.copy.files,testdbq.run -Dconfig=DEV03 -Ddatefrom="2003-02-21 00:00:00.000" -Ddateto="2004-02-21 00:00:00.000"
+ant -buildfile ./deploy/build.xml tokens.copy.files,testdbq.run -Dconfig=DEV03 -Ddatefrom="2003-02-21 00:00:00.000" -Ddateto="2004-02-21 00:00:00.000"
 ```
 
 Implementation of replacing tokens in [Sql queries](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/fetch_compare_test/inline_sql_SQL_SERVER_PostgreSQL.xml) by values passed to ANT [build.xml](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/deploy/build.xml) scripts:
