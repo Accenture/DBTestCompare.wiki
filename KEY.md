@@ -1,4 +1,4 @@
-## We can compare query to expected data defined in csv file and generate Excel test raport
+## We can compare query to expected data defined in csv file and generate Excel test report
 ```xml
 <cmpSqlResultsTest>
     <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="2">
