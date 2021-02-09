@@ -14,3 +14,12 @@
     </compare>
 </cmpSqlResultsTest>
 ```
+
+Excel test report:
+[[images/File.png]]
+[[images/File_transformed.png]]
+[[images/File_Aggregated.png]]
+[[images/Db_sql.png]]
+[[images/Db_results.png]]
+[[images/Matches.png]]
+[[images/Differences.png]]
