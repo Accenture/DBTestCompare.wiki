@@ -67,8 +67,8 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 (...)
 </file>
 ```
-
 You can not configure both: duplicatesArbitratorColumn (<sql> attribute) and aggregators (<file> element)
+
 Excel test report:
 [[images/File.png]]
 [[images/File_transformed.png]]
