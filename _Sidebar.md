@@ -4,6 +4,7 @@
 * [Deploying licensed jdbc drivers](Deploying-licensed-jdbc-drivers-(not-open-source))
 * [Comparators](Available-comparators)
  * [[Fetch]]
+ * [[KEY]]
  * [[Minus]]
  * [[NMB_OF_RESULTS]]
  * [[FILE]]
