@@ -1,4 +1,5 @@
 ## We can compare query to expected data defined in csv file and generate Excel test report
+Example with transformers
 ```xml
 <cmpSqlResultsTest>
     <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="2">
@@ -14,6 +15,31 @@
     </compare>
 </cmpSqlResultsTest>
 ```
+
+Example with transformers and aggregators
+```xml
+<cmpSqlResultsTest>
+    <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="1,2">
+        <sql datasourceName="SQL_SERVER" filename="product.sql" keyTableName="AdventureWorks2008R2.dbo.TemplateKeyComparatorCheckAggregators" keyTableColumns="StoreNumber INTEGER not NULL, ProductID INTEGER not NULL" />
+		<beforeSqls>
+			<sql datasourceName="SQL_SERVER" filename="drop.sql"/>
+			<sql datasourceName="SQL_SERVER" filename="create.sql"/>
+			<sql datasourceName="SQL_SERVER" filename="insert.sql"/>
+		</beforeSqls>
+        <file filename="product.csv" separator=";" startAtRow="2" ignoredColumns="1" threadColumn="1">
+            <transformers>
+                <transformer column="2">REMOVE_LEADING_ZEROS</transformer>
+            </transformers>
+            <aggregators>
+                <condition column="4" conditionValue="0">NOT_EQUALS</condition>
+                <aggregator column="3" params="yyyy-MM-dd;gt">DATE</aggregator>
+                <aggregator column="4">SUM_INTEGERS</aggregator>
+            </aggregators>
+        </file>
+    </compare>
+</cmpSqlResultsTest>
+```
+
 * keyTableName: name of the table which will store keys (based on [keyColumns] from the CSV file). Default is empty (table will not be created). You can use this table in SQL JOIN (to limit DB results). No default value -> if not defined, table is not created.
 ```
 [INFO ] 2021-02-09 20:58:01,291 DBTestCompare:key_comparator.ContactType.KeyContactType - 
@@ -68,7 +94,7 @@ Default is empty (no additional column in the results)
 ```
 * ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] or [aggregators] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
 
-Excel test report:
+Excel test report with transformers:
 [[images/File.png]]
 [[images/File_transformed.png]]
 [[images/File_Aggregated.png]]
