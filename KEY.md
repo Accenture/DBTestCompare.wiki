@@ -14,12 +14,6 @@
     </compare>
 </cmpSqlResultsTest>
 ```
-
-* keyColumns: columns which will be treated as a key. In case of the CSV file, these are the remaining
-columns (without ignoredColumns). The column order must match (CSV file and SQL results).
-* testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
-additional column with TesSet Number in test result (console, differences and matches sheets).
-Default is empty (no additional column in the results)
 * keyTableName: name of the table which will store keys (based on [keyColumns] from the CSV file). Default is empty (table will not be created). You can use this table in SQL JOIN (to limit DB results). No default value -> if not defined, table is not created.
 ```
 [INFO ] 2021-02-09 20:58:01,291 DBTestCompare:key_comparator.ContactType.KeyContactType - 
@@ -29,6 +23,11 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('Assistant Sales Representative')
 ```
 * keyTableColumns: when [keyTableName] is defined you should also define table columns (names and types). DB engine specific. No default value.
+* keyColumns: columns which will be treated as a key. In case of the CSV file, these are the remaining
+columns (without ignoredColumns). The column order must match (CSV file and SQL results).
+* testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
+additional column with TesSet Number in test result (console, differences and matches sheets).
+Default is empty (no additional column in the results)
 * beforeSqls: You can run multiple sql's before the test starts (for example prepare some of the DB tables before main SELECT execution). Those sql's can be stored as a separate files - on the same level as the main sql file.
 ```xml
 <sql datasourceName="Terdata" filename="prepare.sql"/>
@@ -67,6 +66,7 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 (...)
 </file>
 ```
+* ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
 You can not configure both: duplicatesArbitratorColumn (<sql> attribute) and aggregators (<file> element)
 
 Excel test report:
