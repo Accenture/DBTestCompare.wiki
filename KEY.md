@@ -16,7 +16,7 @@ Example with transformers
 </cmpSqlResultsTest>
 ```
 
-Example with transformers and aggregators
+Example with transformers, aggregators and beforeSqls
 ```xml
 <cmpSqlResultsTest>
     <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="1,2">
