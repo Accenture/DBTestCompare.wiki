@@ -59,9 +59,9 @@ Default is empty (no additional column in the results)
 <sql datasourceName="Terdata" filename="prepare.sql"/>
 (...)
 <beforeSqls>
-<sql datasourceName="DB_oracle" filename="drop.sql"/>
-<sql datasourceName="DB_oracle" filename="create.sql"/>
-<sql datasourceName="DB_oracle" filename="insert.sql"/>
+<sql datasourceName="SQL_SERVER" filename="drop.sql"/>
+<sql datasourceName="SQL_SERVER" filename="create.sql"/>
+<sql datasourceName="SQL_SERVER" filename="insert.sql"/>
 </beforeSqls>
 (...)
 <file filename="abc.csv" separator=";" startAtRow="2" ignoredColumns="1,2">
