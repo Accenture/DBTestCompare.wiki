@@ -54,7 +54,7 @@ Default is empty (no additional column in the results)
 (...)
 </file>
 ```
-* aggregators: List of aggregators (defined for each column in the CSV file). The default is 'Override' (if there will be two rows with the same key - [keyColumns] - the newest one will be used in comparison). Available aggregators: SUM_INTEGERS, DATE (with pattern and lt/gt as aggregator a parameter). The result of aggregation is in the Excel '(3) FILE_AGGREGATED' sheet. Rows which were aggregated are green colored). Green row means that the Aggregator was used (because the key was duplicated in the source file - please double check this is what you expected). The column property is the column number AFTER applying ignoredColumns (number of column which "stays").
+* aggregators: List of aggregators (defined for each column in the CSV file). The default is 'Override' (if there will be two rows with the same key - [keyColumns] - the newest one will be used in comparison). Available aggregators: SUM_INTEGERS, DATE (with pattern and lt/gt as aggregator a parameter). The result of aggregation is in the Excel '(3) FILE_AGGREGATED' sheet. Rows which were aggregated are green colored). Green row means that the Aggregator was used (because the key was duplicated in the source file - please double check this is what you expected). The column property is the column number AFTER applying ignoredColumns (number of column which "stays"). You can not configure both: duplicatesArbitratorColumn (<sql> attribute) and aggregators (<file> element)
 ```xml
 <file filename="abc.csv" separator=";" startAtRow="2" ignoredColumns="1,2">
 <transformers>
@@ -66,8 +66,7 @@ Default is empty (no additional column in the results)
 (...)
 </file>
 ```
-* ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
-You can not configure both: duplicatesArbitratorColumn (<sql> attribute) and aggregators (<file> element)
+* ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] or [aggregators] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
 
 Excel test report:
 [[images/File.png]]
