@@ -102,3 +102,12 @@ Excel test report with transformers:
 [[images/Db_results.png]]
 [[images/Matches.png]]
 [[images/Differences.png]]
+
+Excel test report with transformers, aggregators and beforeSqls
+[[images/File1.png]]
+[[images/File_transformed1.png]]
+[[images/File_Aggregated1.png]]
+[[images/Db_sql1.png]]
+[[images/Db_results1.png]]
+[[images/Matches1.png]]
+[[images/Differences1.png]]
