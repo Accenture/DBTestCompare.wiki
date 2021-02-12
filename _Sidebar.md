@@ -13,6 +13,6 @@
 * [TeamCity support](Real-time-test-execution-progress-in-TeamCity)
 * [Test definitions](Storing-queries-in-separated-files-or-inline-in-xml-test-definitions)
 * [Filtering tests for execution](Filtering-tests-for-execution-by-including-or-excluding)
-* [Test report](Test-results---TestNG-html-report-in-"test-output"-folder)
+* [Test report](TestResultsTestNGHtmlreport)
 * [Compiling, replacing tokens in connection definition](Compiling,-replacing-tokens-in-connection-definition)
 * [Replacing tokens in SQL queries](Replacing-tokens-in-SQL-queries)
