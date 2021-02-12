@@ -1,7 +1,7 @@
 ## We can compare two queries in tool memory (between any two databases)
 ```xml
 <cmpSqlResultsTest>
-    <compare mode="FETCH" fetchSize="100" chunk="10" diffTableSize="5" fileOutputOn="false">
+    <compare mode="FETCH" fetchSize="1000" chunk="50" diffTableSize="50" delta="0.00001" fileOutputOn="false">
         <sql datasourceName="SQL_SERVER">
             <![CDATA[
 SELECT [AddressID]
