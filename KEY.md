@@ -80,7 +80,7 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 * testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
 additional column with TesSet Number in test result (console, differences and matches sheets).
 Default is empty (no additional column in the results)
-
+* ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] or [aggregators] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
 * transformers: This option should not be over-use (as it modifies the test input). Each of the values ​​in the columns can be transformed before comparing with the results from the database. Transformation takes places always before aggregation. The key columns can be also transformed. You can use multiple transformers for the same column. They will be executed in the configured order. As for now there is only one transformer: REMOVE_LEADING_ZEROS (which removes all leading zeros from the string - leaving 0 if the String is only one character long) however it's very easy to extend DBTestCompare by adding new Transformers. The column property is the column number AFTER applying ignoredColumns (number of column which "stays").
 ```xml
 <file filename="abc.csv" separator=";" startAtRow="2" ignoredColumns="1,2">
@@ -106,7 +106,7 @@ Default is empty (no additional column in the results)
 (...)
 </file>
 ```
-* ignoredColumns: columns in CSV file which will be ignored. If [testSetColumn] is set, you must add it to [ignoredColumns], in [transformers] or [aggregators] you have to use the remaining columns (without ignoredColumns). The column order must match (CSV file and SQL results)
+
 
 Excel test report with transformers:
 [[images/File.png]]
