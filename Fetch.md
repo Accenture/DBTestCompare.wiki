@@ -34,6 +34,9 @@ be smaller than real one if FETCH comparator stopped his job because of chunk. S
 differences is equal to the chunk, it may mean that there are more differences. Default value is 0.
 - diffTableSize - number of differences which will be displayed in logs. Even records from first DB/SQL and odd
 from the second (so the table will have two times more rows than defined here). Default is 5.
+- delta - when two compared values are floating-point, they will be considered as equal when difference
+between them is less (or equal) than delta. You can set the same value as the BigDecimal/Java
+can handle. Default is 0.
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
 (if chunk > 0 - see above).
@@ -42,9 +45,6 @@ test_name_diff.csv   - CSV with differences (all or chunked)
 test_name_sql1.csv   - all (or chunked) data returned by first SQL (from config below)
 test_name_sql2.csv   - all (or chunked) data returned by second SQL (from config below)
 Default is false.
-- delta - when two compared values are floating-point, they will be considered as equal when difference
-between them is less (or equal) than delta. You can set the same value as the BigDecimal/Java
-can handle. Default is 0.
 - datasourceName - names of connection to database engine defined in cmpSqlResults-config.xml file
 ```xml
   <datasource maxPollSize="6">
