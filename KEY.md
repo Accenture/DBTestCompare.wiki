@@ -4,7 +4,7 @@ Example with transformers
 <cmpSqlResultsTest>
     <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="2">
         <sql datasourceName="SQL_SERVER" filename="ContactTypeActualTable.sql"
-             keyTableName="AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType"
+             keyTableName="dbo.TemplateKeyComparatorContactType"
              keyTableColumns="Name varchar(50) NOT NULL" />
         <!-- separator -> CSV file separtor. Default is "," -->
         <file filename="ContactType.csv" separator=";" startAtRow="2" ignoredColumns="1,5" testSetColumn="1">
@@ -20,7 +20,7 @@ Example with transformers, aggregators and beforeSqls
 ```xml
 <cmpSqlResultsTest>
     <compare mode="KEY" diffTableSize="5" chunk="0" fileOutputOn="true" keyColumns="1,2">
-        <sql datasourceName="SQL_SERVER" filename="product.sql" keyTableName="AdventureWorks2008R2.dbo.TemplateKeyComparatorCheckAggregators" keyTableColumns="StoreNumber INTEGER not NULL, ProductID INTEGER not NULL" />
+        <sql datasourceName="SQL_SERVER" filename="product.sql" keyTableName="dbo.TemplateKeyComparatorCheckAggregators" keyTableColumns="StoreNumber INTEGER not NULL, ProductID INTEGER not NULL" />
 		<beforeSqls>
 			<sql datasourceName="SQL_SERVER" filename="drop.sql"/>
 			<sql datasourceName="SQL_SERVER" filename="create.sql"/>
