@@ -25,7 +25,7 @@ order by addressid;
     </compare>
 </cmpSqlResultsTest>
 ```
-- datasourceName - names of connection to database engine defined in cmpSqlResults-config.xml file
+
 - fetchSize - number of records fetched at once. Default is 100. Records are fetch in incremental way, thanks to this we can compere 
 huge data sets "without out of memory problem" - please remember that comparing huge data set can be time consuming - consider using aggregating function
 - chunk - number of differences after which further comparison is stopped. 0 (or if not set) means
@@ -45,3 +45,14 @@ Default is false.
 - delta - when two compared values are floating-point, they will be considered as equal when difference
 between them is less (or equal) than delta. You can set the same value as the BigDecimal/Java
 can handle. Default is 0.
+- datasourceName - names of connection to database engine defined in cmpSqlResults-config.xml file
+```xml
+  <datasource maxPollSize="6">
+            <name>SQL_SERVER</name>
+            <driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</driver>
+			<!--<url>jdbc:sqlserver://${SQL_SERVER}\${SQL_SERVERINSTANCE};databaseName=${SQL_SERVERDBNAME}</url>-->
+            <url>jdbc:sqlserver://${SQL_SERVER};databaseName=${SQL_SERVERDBNAME}</url>
+            <user>${USERNAME}</user>
+            <password>${PASSWORD}</password>
+        </datasource>
+```
