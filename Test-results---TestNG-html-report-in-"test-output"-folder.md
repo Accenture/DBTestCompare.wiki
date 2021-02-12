@@ -1,1 +1,0 @@
-Test results TestNG html report is created in "test output" folder
