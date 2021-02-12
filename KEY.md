@@ -44,6 +44,17 @@ Example with transformers, aggregators and beforeSqls
 * fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test configuration file but with different prefix and extension). File may be incomplete (if chunk > 0 - see above). In case of FETCH comparator 3 files will be generated: test_name_diff.csv - CSV with differences (all or chunked) test_name_sql1.csv - all (or chunked) data returned by first SQL (from config below) test_name_sql2.csv - all (or chunked) data returned by second SQL (from config below) Default is false.
 * keyColumns: columns which will be treated as a key. In case of the CSV file, these are the remaining
 columns (without ignoredColumns). The column order must match (CSV file and SQL results).
+* datasourceName - names of connection to database engine defined in cmpSqlResults-config.xml file
+```xml
+  <datasource maxPollSize="6">
+            <name>SQL_SERVER</name>
+            <driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</driver>
+			<!--<url>jdbc:sqlserver://${SQL_SERVER}\${SQL_SERVERINSTANCE};databaseName=${SQL_SERVERDBNAME}</url>-->
+            <url>jdbc:sqlserver://${SQL_SERVER};databaseName=${SQL_SERVERDBNAME}</url>
+            <user>${USERNAME}</user>
+            <password>${PASSWORD}</password>
+        </datasource>
+```
 * keyTableName: name of the table which will store keys (based on [keyColumns] from the CSV file). Default is empty (table will not be created). You can use this table in SQL JOIN (to limit DB results). No default value -> if not defined, table is not created.
 ```
 [INFO ] 2021-02-09 20:58:01,291 DBTestCompare:key_comparator.ContactType.KeyContactType - 
