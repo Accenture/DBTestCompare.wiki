@@ -48,12 +48,12 @@ When diffTableSize="0" is set - count query is executed:
 Select count(*) from ((Q1 EXCEPT Q2) Union (Q2 EXCEPT Q1)) countTable
 ```
 and minusQueryIndicatorOn="true" is ignored 
+- minusQueryIndicatorOn - by default it is set to 'false'; Minus Query Indicator for easier results analysis of Minus\Except query; if set to 'true' a text column is added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:From)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
 - fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test
 configuration file but with different prefix and extension). File may be incomplete
 (if chunk > 0 - see above).In case of MINUS comparator only 1 file will be generated:
 test_name_minus.csv  - CSV with results returned by MINUS sql query
 Default is false.
-- minusQueryIndicatorOn - by default it is set to 'false'; Minus Query Indicator for easier results analysis of Minus\Except query; if set to 'true' a text column is added, given occurrence set in minusQueryIndicatorOccurence (find by regex expression "(?i:From)") of 'From' clause in queries is replaced by given text in minusQueryIndicatorText 
 - minusQueryIndicatorOccurence - by default it is set to 1, Nth occurrence of 'From' clause to be replaced when minusQueryIndicatorOn  is set to 'true'; "*" (instead of an integer) replaces all 'From' occurrences in both the compared SQL queries
 - minusQueryIndicatorText - by default it is set accordingly to 'query1' or 'query2' when minusQueryIndicatorOn  is set to 'true', 'text' column added to queries for easiest analysis of found diffrences. 
 ```sql
