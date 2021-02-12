@@ -42,6 +42,8 @@ Example with transformers, aggregators and beforeSqls
 * diffTableSize - number of differences which will be displayed in logs. Even records from first DB/SQL and odd from the second (so the table will have two times more rows than defined here). Default is 5.
 * chunk - number of differences after which further comparison is stopped. 0 (or if not set) means never stop -> go to the end of all records. Number of differences visible in test result may be smaller than real one if FETCH comparator stopped his job because of chunk. So if the number of differences is equal to the chunk, it may mean that there are more differences. Default value is 0.
 * fileOutputOn - boolean value - if true all results will be saved in CSV files (same name as XML test configuration file but with different prefix and extension). File may be incomplete (if chunk > 0 - see above). In case of FETCH comparator 3 files will be generated: test_name_diff.csv - CSV with differences (all or chunked) test_name_sql1.csv - all (or chunked) data returned by first SQL (from config below) test_name_sql2.csv - all (or chunked) data returned by second SQL (from config below) Default is false.
+* keyColumns: columns which will be treated as a key. In case of the CSV file, these are the remaining
+columns (without ignoredColumns). The column order must match (CSV file and SQL results).
 * keyTableName: name of the table which will store keys (based on [keyColumns] from the CSV file). Default is empty (table will not be created). You can use this table in SQL JOIN (to limit DB results). No default value -> if not defined, table is not created.
 ```
 [INFO ] 2021-02-09 20:58:01,291 DBTestCompare:key_comparator.ContactType.KeyContactType - 
@@ -51,8 +53,7 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('Assistant Sales Representative')
 ```
 * keyTableColumns: when [keyTableName] is defined you should also define table columns (names and types). DB engine specific. No default value.
-* keyColumns: columns which will be treated as a key. In case of the CSV file, these are the remaining
-columns (without ignoredColumns). The column order must match (CSV file and SQL results).
+
 * testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
 additional column with TesSet Number in test result (console, differences and matches sheets).
 Default is empty (no additional column in the results)
