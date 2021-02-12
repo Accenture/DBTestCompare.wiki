@@ -24,7 +24,7 @@ Set maxPollSize for each of the datasource definition, *BE CAREFULL* - If number
 Set teamcityLogsEnabled to "true" to enable real time test execution progress in [TeamCity Continuous Integration tool](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity).
 You can override that setting by command line parameter.
 ```xml
-<logger teamcityLogsEnabled="false" logLevel="TRACE" />
+<logger teamcityLogsEnabled="true" logLevel="TRACE" />
 ```
 
 Set logLevel for "log4j"
