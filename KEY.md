@@ -64,10 +64,6 @@ INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('A
 INSERT INTO AdventureWorks2008R2.dbo.TemplateKeyComparatorContactType VALUES ('Assistant Sales Representative')
 ```
 * keyTableColumns: when [keyTableName] is defined you should also define table columns (names and types). DB engine specific. No default value.
-
-* testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
-additional column with TesSet Number in test result (console, differences and matches sheets).
-Default is empty (no additional column in the results)
 * beforeSqls: You can run multiple sql's before the test starts (for example prepare some of the DB tables before main SELECT execution). Those sql's can be stored as a separate files - on the same level as the main sql file.
 ```xml
 <sql datasourceName="Terdata" filename="prepare.sql"/>
@@ -81,6 +77,10 @@ Default is empty (no additional column in the results)
 <file filename="abc.csv" separator=";" startAtRow="2" ignoredColumns="1,2">
 (...)
 ```
+* testSetColumn: If a CSV file has a test set number you can define its column number. If defined, you will see
+additional column with TesSet Number in test result (console, differences and matches sheets).
+Default is empty (no additional column in the results)
+
 * transformers: This option should not be over-use (as it modifies the test input). Each of the values ​​in the columns can be transformed before comparing with the results from the database. Transformation takes places always before aggregation. The key columns can be also transformed. You can use multiple transformers for the same column. They will be executed in the configured order. As for now there is only one transformer: REMOVE_LEADING_ZEROS (which removes all leading zeros from the string - leaving 0 if the String is only one character long) however it's very easy to extend DBTestCompare by adding new Transformers. The column property is the column number AFTER applying ignoredColumns (number of column which "stays").
 ```xml
 <file filename="abc.csv" separator=";" startAtRow="2" ignoredColumns="1,2">
