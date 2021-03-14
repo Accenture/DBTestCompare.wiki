@@ -10,7 +10,7 @@ Zip file includes:
 drivers follow the [instructions](Deploying-licensed-jdbc-drivers-(not-open-source)) 
 
 ### 2. Edit ["cmpSqlResults-config.xml"](https://github.com/ObjectivityLtd/DBTestCompare/blob/master/test-definitions/cmpSqlResults-config.xml) file from "test_definition" folder to target your database server.
-Edit corresponding datasource definition, file includes examples of connection string to Teradata, SQL Server, PostgreSQL, MariaDB and MySQL.  
+Edit corresponding datasource definition, the file includes examples of the connection string to Teradata, SQL Server, PostgreSQL, MariaDB and MySQL.  
 
 Set proper DBSERVER, DBNAME, dbuser and dbpassword to connect to you databases under tests.
 
@@ -19,7 +19,7 @@ Set number of  threads for parallel test execution
 <threads>5</threads>
 ```
 
-Set maxPollSize for each of the datasource definition, *BE CAREFULL* - If number of threads is greater than maxPollSize, thread will wait for connection. Don't forget it is somehow related! 
+Set maxPollSize for each of the datasource definitions, *BE CAREFULL* - If the number of threads is greater than maxPollSize, the thread will wait for connection. Don't forget it is somehow related! 
 
 Set teamcityLogsEnabled to "true" to enable real time test execution progress in [TeamCity Continuous Integration tool](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity).
 You can override that setting by command line parameter.
