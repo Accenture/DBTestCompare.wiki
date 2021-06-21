@@ -9,6 +9,16 @@ It reads tests definitions in XML format form [specified directory](https://gith
 
 If two SQL returns different results -> test fails. 
 
+### How DBTestCompare works:
+
+Comparing databases:
+
+<img src="https://github.com/ObjectivityLtd/DBTestCompare/blob/master/images/comparingDB.png" alt="DBTestCompare">
+
+With test data delivered by file:
+
+<img src="https://github.com/ObjectivityLtd/DBTestCompare/blob/master/images/comparingDataDB.png" alt="DBTestCompare">
+
 Application [supports TeamCity](https://github.com/ObjectivityLtd/DBTestCompare/wiki/Real-time-test-execution-progress-in-TeamCity) Service Messages ([##teamcity messages](https://confluence.jetbrains.com/display/TCD8/Build+Script+Interaction+with+TeamCity)) so if teamcityLogsEnabled is set to "true" (config file or command line parameter), you will see nice test tree in TeamCity logs.
 
 To execute tests run program (Java 8 must be installed first (JDK or JRE)):
