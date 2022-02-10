@@ -16,7 +16,7 @@ Store Procedure cannot return results set.
 ```xml
 <cmpSqlResultsTest>
     <compare mode="FILE" diffTableSize="5" chunk="1000" fileOutputOn="true">
-        <sql datasourceName="PostgreSQL" filename="sql1.sql" />
+        <sql datasourceName="AZURE_SYNAPSE" filename="sql1.sql" />
         <!-- separator -> CSV file separtor. Default is "," -->
         <file filename="fileSource.csv" separator=";" startAtRow="1" />
     </compare>
