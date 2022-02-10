@@ -9,7 +9,7 @@ EXEC dbo.test_proc;
 
 SELECT *
 FROM
-	[country]
+	[country];
 ```
 Store Procedure cannot return results set. 
 
